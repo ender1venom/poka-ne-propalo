@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Подбор простых рецептов по продуктам, которые есть дома.">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title>Пока не пропало</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#product-name">Перейти к форме</a>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title" data-enter>
+      <div class="hero-photo" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <h1 id="hero-title">Пока не <span>пропало</span></h1>
+        <p class="hero-lead">Добавь продукты и посмотри, что можно приготовить</p>
+        <form id="product-form" class="product-form" aria-label="Добавить продукт" novalidate>
+          <div class="field">
+            <label for="product-name">Название продукта</label>
+            <input id="product-name" name="product-name" type="text" placeholder="Помидор" autocomplete="off" aria-describedby="product-error">
+          </div>
+          <div class="field">
+            <div class="field-heading">
+              <label for="product-date">Использовать к</label>
+              <span class="optional" id="date-hint">необязательно</span>
+            </div>
+            <input id="product-date" name="product-date" type="date" aria-describedby="date-hint product-error">
+          </div>
+          <p id="product-error" class="form-error" role="alert"></p>
+          <div class="form-actions">
+            <button type="submit" class="button button-primary"><span class="icon-plus" aria-hidden="true"></span>Добавить</button>
+            <button type="button" class="button button-example" id="example-button">Попробовать на примере</button>
+          </div>
+        </form>
+        <p id="storage-error" class="storage-error" role="status" hidden>Браузер не смог сохранить список продуктов.</p>
+      </div>
+    </section>
+
+    <div class="pantry-layout">
+      <section class="pantry" id="pantry" aria-labelledby="pantry-title">
+        <div class="section-heading">
+          <h2 id="pantry-title">Что есть дома</h2>
+          <span class="section-note" id="product-count" hidden></span>
+        </div>
+        <div class="pantry-panel">
+          <p id="product-empty" class="pantry-empty">Список продуктов пока пуст</p>
+          <ul id="product-list" class="product-list" aria-label="Добавленные продукты" hidden></ul>
+        </div>
+      </section>
+
+      <section class="recipes" id="recipes" aria-labelledby="recipes-title">
+        <div class="section-heading">
+          <h2 id="recipes-title">Что приготовить</h2>
+        </div>
+        <div class="recipe-groups">
+          <section class="recipe-group" aria-labelledby="ready-title">
+            <div class="group-heading group-ready">
+              <span class="group-icon" aria-hidden="true"><span class="icon-check"></span></span>
+              <h3 id="ready-title">Можно приготовить</h3>
+              <span class="group-count" id="ready-count" aria-hidden="true">0</span>
+            </div>
+            <div id="ready-recipes" class="recipe-list"></div>
+          </section>
+          <section class="recipe-group" aria-labelledby="shopping-title">
+            <div class="group-heading group-shopping">
+              <span class="group-icon" aria-hidden="true"><span class="icon-bag"></span></span>
+              <h3 id="shopping-title">Нужно докупить</h3>
+              <span class="group-count" id="shopping-count" aria-hidden="true">0</span>
+            </div>
+            <div id="shopping-recipes" class="recipe-list"></div>
+          </section>
+        </div>
+        <div id="recipes-empty" class="recipes-empty" role="status">
+          <p id="recipes-empty-title">Добавь продукты, которые есть дома</p>
+          <p id="recipes-empty-note" hidden>Добавь ещё продукты, чтобы найти больше вариантов.</p>
+        </div>
+      </section>
+    </div>
+    <noscript><p class="storage-error">Включи JavaScript в браузере, чтобы добавлять продукты и подбирать рецепты.</p></noscript>
+  </main>
+</body>
+</html>
